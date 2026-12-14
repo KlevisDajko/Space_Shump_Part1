@@ -58,6 +58,8 @@ public class Enemy_3 : Enemy
         pos = Utils.Bezier(u, points);
     }
 
+    // Draws debug lines to visualize the enemy's movement path.
+    // Reference: https://www.youtube.com/watch?v=USwrSUpIgLI
     void DrawDebug()
     {
         Debug.DrawLine(points[0], points[1],

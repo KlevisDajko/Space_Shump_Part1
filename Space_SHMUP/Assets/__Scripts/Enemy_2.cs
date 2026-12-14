@@ -6,6 +6,8 @@ public class Enemy_2 : Enemy
     public float lifeTime = 10f;
     public float sinEccentricity = 0.6f;
 
+    // Creates the animation curve through code instead of the Inspector.
+    // Reference: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/keyframe
     public AnimationCurve rotCurve = new AnimationCurve(
         new Keyframe(0f, 0f, 0f, 0f),
         new Keyframe(0.1f, 0f, 0f, 0f),
@@ -60,7 +62,8 @@ public class Enemy_2 : Enemy
             Quaternion.Euler(-shipRot, 0, 0);
 
         u += sinEccentricity * Mathf.Sin(u * Mathf.PI * 2);
-
+        // Uses Unity's built-in interpolation function to move the enemy.
+        // Reference: https://www.youtube.com/watch?v=WNoizdtEPA4
         pos = Vector3.LerpUnclamped(p0, p1, u);
     }
 }

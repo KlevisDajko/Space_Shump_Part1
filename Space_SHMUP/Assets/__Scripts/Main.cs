@@ -54,6 +54,8 @@ public class Main : MonoBehaviour {
 
     public static void HERO_DIED()
 {
+    // Updates the death counter before restarting the scene.
+        // Reference: https://stackoverflow.com/questions/48925622/displaying-score-in-another-scene-on-unity
     GameStats.AddDeath();
     S.DelayedRestart();
 }

@@ -48,6 +48,8 @@ public class Enemy : MonoBehaviour {
 
     if (otherGO.GetComponent<ProjectileHero>() != null)
     {
+        // Add points to the player's score when an enemy is destroyed.
+        // Reference: https://discussions.unity.com/t/problem-trying-to-add-point-when-killing-enemy/757880
         GameStats.AddScore(score);
 
         Destroy(otherGO);

@@ -6,6 +6,8 @@ public class Enemy_4 : Enemy
 {
     [Header("Enemy_4 Inscribed Fields")]
     public float duration = 4;
+
+    // Uses a fixed damage value instead of the textbook weapon system.
     public float projectileDamage = 5;
 
     private EnemyShield thisShield;
@@ -76,6 +78,8 @@ public class Enemy_4 : Enemy
 
         if (projectile == null) return;
 
+        // Disables the projectile before destroying it.
+        // Reference: https://docs.unity3d.com/2021.3/Documentation/ScriptReference/GameObject.SetActive.html
         projectile.gameObject.SetActive(false);
         Destroy(projectile.gameObject);
 
@@ -83,6 +87,8 @@ public class Enemy_4 : Enemy
 
         EnemyShield hitShield = null;
 
+        // Finds which shield was hit by the projectile.
+        // Reference: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/collision/contacts
         if (coll.contactCount > 0)
         {
             hitShield = coll.GetContact(0)
@@ -96,11 +102,17 @@ public class Enemy_4 : Enemy
 
         hitShield.TakeDamage(projectileDamage);
 
-      if (!thisShield.isActive && !defeated)
-{
-    defeated = true;
-    GameStats.AddScore(score);
-    Destroy(gameObject);
-}
+        // Prevents the player from receiving points twice
+        // when multiple projectiles hit the boss.
+        // Reference: https://discussions.unity.com/t/best-way-to-handle-points-when-killing-enemies/794356
+        if (!thisShield.isActive && !defeated)
+        {
+            defeated = true;
+
+            // Awards points for defeating the boss.
+            // Reference: https://discussions.unity.com/t/problem-trying-to-add-point-when-killing-enemy/757880
+            GameStats.AddScore(score);
+            Destroy(gameObject);
+        }
     }
 }
