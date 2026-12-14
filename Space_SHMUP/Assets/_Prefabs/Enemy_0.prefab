@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5645777611569172113}
   - component: {fileID: 5645777611569172119}
   - component: {fileID: 5645777611569172118}
-  - component: {fileID: -6924037065267040910}
+  - component: {fileID: 5680204319523470638}
   - component: {fileID: 3632389022648057242}
   m_Layer: 9
   m_Name: Enemy_0
@@ -66,7 +66,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 120
   m_CollisionDetection: 0
---- !u!114 &-6924037065267040910
+--- !u!114 &5680204319523470638
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5645777611569172112}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48517cfb07da4139912bb36be043784, type: 3}
+  m_Script: {fileID: 11500000, guid: eecc0949a21cd45c4bf4da7e56ae8ff6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 10

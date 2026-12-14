@@ -52,7 +52,10 @@ public class Main : MonoBehaviour {
         SceneManager.LoadScene("__Scene_0");
     }
 
-    static public void HERO_DIED() {
-        S.DelayedRestart();
-    }
+    public static void HERO_DIED()
+{
+    GameStats.AddDeath();
+    S.DelayedRestart();
+}
+
 }
